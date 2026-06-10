@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google I/O 2026 핵심 업데이트</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root{
+      --bg:#f5f5f7; --paper:#ffffff; --ink:#1d1d1f; --muted:#5f6368; --line:rgba(0,0,0,.08);
+      --blue:#1a73e8; --red:#ea4335; --yellow:#fbbc04; --green:#34a853;
+      --ring:0 0 0 1px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.05),0 18px 60px rgba(0,0,0,.06);
+      --soft:0 0 0 1px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.04);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",Arial,sans-serif;line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased}
+    a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
+    img{display:block;width:100%;height:auto}
+    .wrap{max-width:1180px;margin:0 auto;padding:26px 18px 80px}
+    .topbar{position:sticky;top:12px;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.74);backdrop-filter:saturate(180%) blur(18px);box-shadow:var(--soft)}
+    .brand{font-size:13px;font-weight:700;letter-spacing:-.01em}.nav{display:flex;gap:6px;flex-wrap:wrap}.nav a{font-size:12px;font-weight:650;color:#303134;padding:7px 10px;border-radius:999px}.nav a:hover{background:#f1f3f4;text-decoration:none}
+    .hero{padding:74px 20px 52px;text-align:center;background:#fff;border-radius:34px;box-shadow:var(--ring);overflow:hidden;position:relative}
+    .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 20%,rgba(66,133,244,.16),transparent 28%),radial-gradient(circle at 86% 14%,rgba(251,188,4,.18),transparent 26%),radial-gradient(circle at 18% 88%,rgba(52,168,83,.12),transparent 28%),radial-gradient(circle at 82% 88%,rgba(234,67,53,.10),transparent 24%);pointer-events:none}
+    .hero>*{position:relative}.kicker{display:inline-flex;gap:8px;align-items:center;margin-bottom:18px;font-size:13px;font-weight:800;color:#3c4043;background:#fff;border-radius:999px;padding:8px 13px;box-shadow:var(--soft)}
+    h1{max-width:900px;margin:0 auto;font-size:clamp(42px,6.4vw,78px);line-height:1.02;letter-spacing:-.065em;font-weight:760}.lead{max-width:820px;margin:20px auto 0;font-size:clamp(18px,2vw,23px);line-height:1.55;color:#3c4043;font-weight:520}
+    .shift{max-width:900px;margin:28px auto 0;display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}.shift-card{padding:20px;border-radius:24px;background:#f8fafd;box-shadow:var(--soft);text-align:left}.shift-card strong{display:block;font-size:13px;color:#5f6368;margin-bottom:8px}.shift-card b{font-size:22px;letter-spacing:-.04em}.arrow{align-self:center;font-size:28px;color:var(--blue)}
+    .hero-figure{max-width:940px;margin:34px auto 0;border-radius:28px;overflow:hidden;background:#fff;box-shadow:var(--ring)}figcaption{padding:10px 14px;font-size:12px;color:#6b7280;background:#fff;border-top:1px solid rgba(0,0,0,.06);text-align:left}
+    section{margin-top:28px}.panel{padding:34px;border-radius:32px;background:#fff;box-shadow:var(--ring)}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:22px}.section-head p{margin:0;max-width:560px;color:#5f6368}.eyeline{font-size:12px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+    h2{margin:0;font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-.055em}h3{margin:0;font-size:24px;line-height:1.18;letter-spacing:-.04em}.plain{font-size:19px;color:#3c4043;margin:0}.changed{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}.change-card{padding:20px;border-radius:24px;background:#f8fafd;box-shadow:var(--soft)}.change-card .num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--blue);font-weight:800}.change-card b{display:block;margin:9px 0 6px;font-size:20px;letter-spacing:-.03em}.change-card p{margin:0;color:#5f6368}.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.pill{display:inline-flex;align-items:center;border-radius:999px;padding:5px 9px;background:#fff;color:#3c4043;font-size:11px;font-weight:800;box-shadow:0 0 0 1px rgba(0,0,0,.07)}
+    .tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tool{border-radius:26px;background:#fff;box-shadow:var(--soft);overflow:hidden}.tool img{aspect-ratio:16/9;object-fit:cover}.tool-body{padding:18px}.tag{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;font-size:12px;font-weight:850;margin-bottom:10px;background:#f1f3f4;color:#3c4043}.tag.blue{background:#e8f0fe;color:#174ea6}.tag.yellow{background:#fef7e0;color:#8a5a00}.tag.green{background:#e6f4ea;color:#137333}.tag.red{background:#fce8e6;color:#a50e0e}.tool p,.update p{margin:10px 0 0;color:#4b5563}.delta{margin-top:12px;padding:12px 13px;border-radius:16px;background:#f8fafd;border-left:4px solid var(--blue);color:#2f3a4a}.delta b{display:block;margin-bottom:2px;color:#1d1d1f}
+    .updates{display:grid;grid-template-columns:1fr;gap:18px}.update{display:grid;grid-template-columns:minmax(280px,.9fr) 1.1fr;gap:22px;align-items:center;padding:18px;border-radius:28px;background:#fff;box-shadow:var(--soft)}.update figure{margin:0;border-radius:22px;overflow:hidden;background:#f8fafd}.update img{aspect-ratio:16/9;object-fit:cover}.example{margin-top:14px;padding:13px 15px;border-radius:16px;background:#f5f5f7;color:#3c4043}.example b{display:block;margin-bottom:4px}.glossary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.term{padding:16px;border-radius:20px;background:#f8fafd;box-shadow:var(--soft)}.term b{display:block;margin-bottom:6px;color:#174ea6}.industry-layout{display:grid;grid-template-columns:280px 1fr;gap:18px}.industry-picker{display:flex;flex-wrap:wrap;gap:8px;align-content:start}.industry-btn{border:0;background:#f1f3f4;color:#3c4043;border-radius:999px;padding:9px 12px;font-weight:800;font-size:13px;cursor:pointer}.industry-btn[aria-pressed="true"]{background:#1d1d1f;color:#fff}.industry-card{background:#f8fafd;border-radius:26px;padding:24px;box-shadow:var(--soft)}.industry-card h3{font-size:30px}.industry-meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.industry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.industry-box{background:#fff;border-radius:18px;padding:15px;box-shadow:var(--soft)}.industry-box b{display:block;margin-bottom:6px}.sources{background:#111;color:#f5f5f7}.sources h2,.sources .eyeline{color:#fff}.sources a{color:#8ab4f8}.sources li{margin-bottom:9px;color:#d1d5db}.footer{margin-top:20px;text-align:center;color:#6b7280;font-size:13px}
+    @media(max-width:920px){.shift,.changed,.tool-grid,.glossary,.industry-layout,.industry-grid{grid-template-columns:1fr}.arrow{display:none}.section-head{display:block}.update{grid-template-columns:1fr}.topbar{position:static;border-radius:22px;align-items:flex-start}.nav{justify-content:flex-start}.panel{padding:24px}.hero{padding:52px 16px 36px}.wrap{padding:16px 12px 58px}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <div class="topbar">
+    <div class="brand">Google I/O 2026 핵심 업데이트</div>
+    <nav class="nav" aria-label="빠른 이동">
+      <a href="#changed">달라진 점</a><a href="#work">업무 예시</a><a href="#industry">업종 선택</a><a href="#tools-map">도구 지도</a><a href="#updates">업데이트</a><a href="#glossary">용어</a><a href="#sources">출처</a>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <span class="kicker">공식 출처 기반 · 업무 관점 핵심 정리</span>
+    <h1>AI는 답변 도구에서<br>실행 파트너로 이동 중입니다</h1>
+    <p class="lead">이번 Google I/O의 핵심은 AI가 단순히 답을 해주는 도구에서 벗어나, 문서·앱·브라우저·회사 시스템 안에서 실제 업무를 실행하는 파트너로 바뀌고 있다는 점입니다.</p>
+    <div class="shift" aria-label="변화 요약">
+      <div class="shift-card"><strong>Before</strong><b>질문하면 답해주는 AI</b><p>글쓰기, 요약, 코드 조각 생성 중심</p></div>
+      <div class="arrow">→</div>
+      <div class="shift-card"><strong>After</strong><b>목표를 주면 실행하는 AI</b><p>업무 도구 제작, 웹 점검, 배포, 운영까지 연결</p></div>
+    </div>
+    <figure class="hero-figure">
+      <img src="google-io-2026-assets/agent-workflow.png" alt="Google I/O 2026 AI 실행 파트너 흐름도">
+      <figcaption>Codex 이미지 모델 생성 · 개념 설명용, 실제 제품 화면 아님</figcaption>
+    </figure>
+  </header>
+
+  <section id="changed" class="panel">
+    <div class="section-head">
+      <div><div class="eyeline">What changed</div><h2>이번 업데이트로 특히 달라진 부분</h2></div>
+      <p>이전의 AI 발표가 더 똑똑한 모델에 집중했다면, 이번에는 모델이 실제 업무 흐름 안으로 들어가는 방식이 더 중요합니다.</p>
+    </div>
+    <div class="changed">
+      <div class="change-card"><span class="num">01</span><b>문서에서 실행으로</b><p>요약과 초안 작성뿐 아니라 일정 정리, 업무 분류, 앱 초안 제작까지 이어집니다.</p></div>
+      <div class="change-card"><span class="num">02</span><b>개인 도우미에서 팀 도구로</b><p>Workspace, Firebase, Cloud와 연결되며 팀 단위 업무 흐름에 붙기 쉬워집니다.</p></div>
+      <div class="change-card"><span class="num">03</span><b>실험에서 운영으로</b><p>보안, 평가, 권한, 비용, 오류 확인이 AI 도입의 중요한 기준이 됩니다.</p></div>
+    </div>
+  </section>
+
+  <section id="work" class="panel">
+    <div class="section-head">
+      <div><div class="eyeline">Work examples</div><h2>일반 업무에서는 이렇게 보입니다</h2></div>
+      <p>제품명을 외우기보다 어떤 반복 업무가 줄어드는지 기준으로 보면 이해가 쉽습니다.</p>
+    </div>
+    <div class="changed">
+      <div class="change-card"><span class="num">회의</span><b>회의 후속 작업 정리</b><p>회의록을 요약하고, 결정사항·담당자·마감일을 뽑아 업무 목록으로 바꿉니다.</p><div class="pill-row"><span class="pill">Gemini Spark</span><span class="pill">Workspace</span><span class="pill">Gemini 3.5</span></div></div>
+      <div class="change-card"><span class="num">문서</span><b>사내 자료 검색</b><p>문서, 메일, 시트에 흩어진 정보를 찾아 질문에 맞게 정리합니다.</p><div class="pill-row"><span class="pill">Gemini Enterprise</span><span class="pill">Grounding</span><span class="pill">Cloud</span></div></div>
+      <div class="change-card"><span class="num">고객</span><b>문의 분류와 전달</b><p>반복 문의를 유형별로 나누고, 필요한 자료를 찾아 담당자에게 넘깁니다.</p><div class="pill-row"><span class="pill">Gemini 3.5</span><span class="pill">Firebase</span><span class="pill">AI Studio</span></div></div>
+      <div class="change-card"><span class="num">운영</span><b>신청·승인 업무 자동화</b><p>휴가, 구매, 출장, 장비 신청처럼 반복되는 입력과 승인 흐름을 간단한 도구로 만듭니다.</p><div class="pill-row"><span class="pill">AI Studio</span><span class="pill">Firebase</span><span class="pill">Cloud Run</span></div></div>
+      <div class="change-card"><span class="num">점검</span><b>웹페이지 오류 확인</b><p>사내 포털이나 신청 페이지에서 버튼, 폼, 화면 깨짐, 속도 문제를 AI가 직접 확인합니다.</p><div class="pill-row"><span class="pill">Chrome</span><span class="pill">WebMCP</span><span class="pill">DevTools for agents</span></div></div>
+      <div class="change-card"><span class="num">보안</span><b>AI 도입 전 체크</b><p>권한, 개인정보, 로그, 비용, 응답 품질을 운영 기준으로 점검합니다.</p><div class="pill-row"><span class="pill">Google Cloud</span><span class="pill">Managed Agents API</span><span class="pill">CodeMender</span></div></div>
+    </div>
+  </section>
+
+  <section id="industry" class="panel">
+    <div class="section-head">
+      <div><div class="eyeline">Industry lens</div><h2>업종을 고르면 관점이 바뀝니다</h2></div>
+      <p>아래 업종을 누르면 같은 Google I/O 업데이트를 해당 업무 환경 기준으로 다시 보여줍니다.</p>
+    </div>
+    <div class="industry-layout">
+      <div class="industry-picker" aria-label="업종 선택">
+        <button class="industry-btn" type="button" data-industry="마케팅" aria-pressed="true">마케팅</button><button class="industry-btn" type="button" data-industry="재무" aria-pressed="false">재무</button><button class="industry-btn" type="button" data-industry="HR" aria-pressed="false">HR</button><button class="industry-btn" type="button" data-industry="영업" aria-pressed="false">영업</button><button class="industry-btn" type="button" data-industry="고객지원" aria-pressed="false">고객지원</button><button class="industry-btn" type="button" data-industry="운영" aria-pressed="false">운영</button><button class="industry-btn" type="button" data-industry="물류" aria-pressed="false">물류</button><button class="industry-btn" type="button" data-industry="제조" aria-pressed="false">제조</button><button class="industry-btn" type="button" data-industry="리테일" aria-pressed="false">리테일</button><button class="industry-btn" type="button" data-industry="이커머스" aria-pressed="false">이커머스</button><button class="industry-btn" type="button" data-industry="교육" aria-pressed="false">교육</button><button class="industry-btn" type="button" data-industry="의료" aria-pressed="false">의료</button><button class="industry-btn" type="button" data-industry="금융" aria-pressed="false">금융</button><button class="industry-btn" type="button" data-industry="보험" aria-pressed="false">보험</button><button class="industry-btn" type="button" data-industry="부동산" aria-pressed="false">부동산</button><button class="industry-btn" type="button" data-industry="법무" aria-pressed="false">법무</button><button class="industry-btn" type="button" data-industry="공공" aria-pressed="false">공공</button><button class="industry-btn" type="button" data-industry="미디어" aria-pressed="false">미디어</button><button class="industry-btn" type="button" data-industry="게임" aria-pressed="false">게임</button><button class="industry-btn" type="button" data-industry="여행·호텔" aria-pressed="false">여행·호텔</button>
+      </div>
+      <article class="industry-card" id="industry-card" aria-live="polite"></article>
+    </div>
+  </section>
+
+
+  <section id="tools-map" class="panel">
+    <div class="section-head">
+      <div><div class="eyeline">Tool map</div><h2>도구별 역할 한눈에 보기</h2></div>
+      <p>각 도구를 따로 외우기보다, 하나의 제작 흐름으로 보면 이해가 빨라집니다.</p>
+    </div>
+    <div class="tool-grid">
+      <article class="tool"><img src="google-io-2026-assets/gemini-ecosystem.png" alt="Gemini 3.5 개념 이미지"><div class="tool-body"><span class="tag blue">AI 두뇌</span><h3>Gemini 3.5</h3><p>Google 제품 안에서 글, 이미지, 검색, 앱 제작을 돕는 중심 AI 모델.</p><div class="delta"><b>달라진 점</b>모델 자체보다 여러 제품 안에서 실행 능력으로 연결되는 점이 중요합니다.</div></div></article>
+      <article class="tool"><img src="google-io-2026-assets/ai-studio-app.png" alt="AI Studio 앱 초안 개념 이미지"><div class="tool-body"><span class="tag yellow">초안 제작</span><h3>Google AI Studio</h3><p>업무 아이디어를 말하면 앱이나 업무 도구 초안을 빠르게 만들어보는 실험 공간.</p><div class="delta"><b>달라진 점</b>Workspace 연동, Android 앱 생성, Cloud Run 배포 흐름까지 강화됐습니다.</div></div></article>
+      <article class="tool"><img src="google-io-2026-assets/antigravity-agents.png" alt="Antigravity 2.0 에이전트 개념 이미지"><div class="tool-body"><span class="tag yellow">프로젝트 확장</span><h3>Antigravity 2.0</h3><p>여러 AI 에이전트와 함께 기능 추가, 테스트, 배포 준비를 진행하는 작업 공간.</p><div class="delta"><b>달라진 점</b>독립형 앱, CLI, SDK, 예약 작업, 동적 subagent 흐름이 강조됐습니다.</div></div></article>
+      <article class="tool"><img src="google-io-2026-assets/firebase-operations.png" alt="Firebase 운영 기반 개념 이미지"><div class="tool-body"><span class="tag green">운영 기반</span><h3>Firebase</h3><p>로그인, 데이터 저장, 보안, 오류 확인, AI 연결을 담당하는 앱 뒤쪽 운영 도구.</p><div class="delta"><b>달라진 점</b>AI Studio·Antigravity·Android Studio와 더 직접적으로 연결됩니다.</div></div></article>
+      <article class="tool"><img src="google-io-2026-assets/webmcp-browser.png" alt="WebMCP 브라우저 자동화 개념 이미지"><div class="tool-body"><span class="tag red">브라우저 연결</span><h3>WebMCP / Chrome</h3><p>웹사이트가 AI 에이전트에게 구조화된 작업 도구를 제공하는 방향.</p><div class="delta"><b>달라진 점</b>AI가 웹페이지를 보는 수준을 넘어, 웹의 기능을 더 안전하게 호출하는 흐름입니다.</div></div></article>
+      <article class="tool"><img src="google-io-2026-assets/managed-agents-api.png" alt="Managed Agents API 개념 이미지"><div class="tool-body"><span class="tag green">기업 운영</span><h3>Google Cloud</h3><p>AI 에이전트를 만들고 실행하고 평가하고 모니터링하는 기업용 기반.</p><div class="delta"><b>달라진 점</b>Managed Agents API, Gemini Enterprise Agent Platform, CodeMender가 추가로 강조됐습니다.</div></div></article>
+      <article class="tool"><img src="google-io-2026-assets/workspace-integration.png" alt="Workspace 연동 개념 이미지"><div class="tool-body"><span class="tag blue">업무 연결</span><h3>Workspace</h3><p>메일, 문서, 시트, 캘린더, 업무 기록을 AI 작업 흐름과 연결하는 기반.</p><div class="delta"><b>달라진 점</b>AI가 빈 화면에서 답하는 것이 아니라 실제 업무 맥락을 참고합니다.</div></div></article>
+      <article class="tool"><img src="google-io-2026-assets/grounding-knowledge.png" alt="Grounding 개념 이미지"><div class="tool-body"><span class="tag blue">근거 연결</span><h3>Grounding</h3><p>AI가 회사 문서, 검색, 지도, 데이터베이스 같은 실제 출처를 참고해 답하게 하는 방식.</p><div class="delta"><b>달라진 점</b>그럴듯한 답보다 확인 가능한 자료 기반 답변이 중요해집니다.</div></div></article>
+      <article class="tool"><img src="google-io-2026-assets/gemini-enterprise.png" alt="Gemini Enterprise 개념 이미지"><div class="tool-body"><span class="tag green">회사 플랫폼</span><h3>Gemini Enterprise</h3><p>회사 도구와 데이터를 연결해 업무용 AI 에이전트를 운영하는 플랫폼.</p><div class="delta"><b>달라진 점</b>개인이 따로 쓰는 AI에서 회사가 관리하는 AI 업무 환경으로 이동합니다.</div></div></article>
+      <article class="tool"><img src="google-io-2026-assets/cloud-run-deploy.png" alt="Cloud Run 배포 개념 이미지"><div class="tool-body"><span class="tag green">배포</span><h3>Cloud Run</h3><p>AI Studio에서 만든 앱이나 내부 도구를 실제 실행 환경으로 옮기는 배포 기반.</p><div class="delta"><b>달라진 점</b>시제품을 만들고 끝나는 것이 아니라 운영 가능한 서비스로 연결됩니다.</div></div></article>
+      <article class="tool"><img src="google-io-2026-assets/devtools-agents.png" alt="DevTools for agents 개념 이미지"><div class="tool-body"><span class="tag red">웹 점검</span><h3>DevTools for agents</h3><p>AI 에이전트가 브라우저 개발도구를 활용해 웹페이지 문제를 점검하는 흐름.</p><div class="delta"><b>달라진 점</b>사람이 오류를 설명하기보다 AI가 화면과 상태를 직접 확인합니다.</div></div></article>
+      <article class="tool"><img src="google-io-2026-assets/gemini-omni.png" alt="Gemini Omni 개념 이미지"><div class="tool-body"><span class="tag blue">멀티모달</span><h3>Gemini Omni</h3><p>텍스트, 이미지, 오디오, 영상 입력을 함께 다루는 생성·이해 모델 흐름.</p><div class="delta"><b>달라진 점</b>문서형 결과물뿐 아니라 영상·음성·이미지 기반 업무까지 AI 활용 범위가 넓어집니다.</div></div></article>
+    </div>
+  </section>
+
+  <section id="updates" class="panel">
+    <div class="section-head">
+      <div><div class="eyeline">Major updates</div><h2>실질 업데이트 보강</h2></div>
+    </div>
+    <div class="updates">
+      <article class="update"><figure><img src="google-io-2026-assets/gemini-ecosystem.png" alt="Gemini 3.5 개념 이미지"></figure><div><span class="tag blue">Gemini 3.5</span><h3>빠른 응답과 에이전트 작업에 맞춘 중심 모델</h3><p>Gemini 3.5 Flash가 공개됐고, AI Studio, Gemini API, Antigravity, Android Studio, Gemini Enterprise에서 활용되는 흐름이 발표됐습니다.</p><div class="delta"><b>특히 달라진 부분</b>개별 챗봇이 아니라 Google 도구 전체를 움직이는 공통 엔진처럼 쓰입니다.</div><div class="example"><b>활용 예시</b>회의록을 요약해 할 일로 바꾸기, 사내 문서에서 필요한 답 찾기, 고객 문의를 분류해 담당자에게 전달하기.</div></div></article>
+      <article class="update"><figure><img src="google-io-2026-assets/gemini-spark-work.png" alt="Gemini Spark 업무 에이전트 개념 이미지"></figure><div><span class="tag blue">Gemini Spark</span><h3>내 업무 맥락을 이해하는 개인 업무 에이전트</h3><p>Gemini Spark는 Workspace와 회사 연결 도구를 바탕으로 반복 업무를 처리하는 개인 에이전트 흐름으로 소개됐습니다.</p><div class="delta"><b>특히 달라진 부분</b>AI에게 매번 설명하는 방식에서, 내 업무 맥락을 바탕으로 반복 작업을 이어가는 방향입니다.</div><div class="example"><b>활용 예시</b>매주 월요일 지난주 주요 메일과 문서를 정리해 보고 초안을 만들고, 후속 작업을 목록화하기.</div></div></article>
+      <article class="update"><figure><img src="google-io-2026-assets/ai-studio-app.png" alt="AI Studio 앱 제작 개념 이미지"></figure><div><span class="tag yellow">AI Studio</span><h3>업무 아이디어를 앱 초안으로 바꾸는 흐름</h3><p>Google AI Studio는 네이티브 Android 앱 생성, Workspace 연동, Antigravity 내보내기, Cloud Run 배포, Firebase 기반 앱 제작 흐름을 강화했습니다.</p><div class="delta"><b>특히 달라진 부분</b>아이디어를 문서 설명에 그치지 않고 작동하는 초안으로 공유할 수 있습니다.</div><div class="example"><b>활용 예시</b>Gmail, Docs, Sheets의 업무 데이터를 바탕으로 팀 현황판, 문서 검색 도우미, 신청 접수 도구 초안을 만들기.</div></div></article>
+      <article class="update"><figure><img src="google-io-2026-assets/antigravity-agents.png" alt="Antigravity 에이전트 협업 개념 이미지"></figure><div><span class="tag yellow">Antigravity 2.0</span><h3>여러 에이전트를 조율하는 작업 공간</h3><p>Antigravity 2.0은 독립형 데스크톱 앱으로 발표됐고, 병렬 에이전트, 동적 subagent, 예약 작업, Google AI Studio·Firebase·Cloud 연동을 제공합니다.</p><div class="delta"><b>특히 달라진 부분</b>AI에게 단발 작업을 시키는 수준에서, 여러 작업을 조율하는 방식으로 이동합니다.</div><div class="example"><b>활용 예시</b>업무 요청 접수 도구에 검색, 알림, 권한 관리, 오류 점검 기능을 추가하며 실제 사용 가능한 수준으로 다듬기.</div></div></article>
+      <article class="update"><figure><img src="google-io-2026-assets/firebase-operations.png" alt="Firebase AI 앱 운영 개념 이미지"></figure><div><span class="tag green">Firebase</span><h3>AI 앱을 실제로 운영하기 위한 뒷단</h3><p>Firebase는 AI Studio와 Antigravity 연동, Android Studio Agent Mode의 Firebase Agent Skills, Firebase AI Logic의 Gemini 3.x 지원, 보안 기능 강화, Crashlytics 웹 지원 예정 등을 발표했습니다.</p><div class="delta"><b>특히 달라진 부분</b>AI 기능을 붙이는 것보다 안전하고 지속적으로 굴리는 설계가 중요해집니다.</div><div class="example"><b>활용 예시</b>사내 문의 도우미에 로그인, 사용자 권한, 데이터 저장, 보안 규칙, 오류 확인 기능을 붙여 운영 가능하게 만들기.</div></div></article>
+      <article class="update"><figure><img src="google-io-2026-assets/gemma-ondevice.png" alt="Gemma 4 온디바이스 AI 개념 이미지"></figure><div><span class="tag blue">Gemma 4</span><h3>내 기기 안에서 작동하는 AI</h3><p>Gemma 4와 hybrid inference 흐름은 일부 AI 작업을 기기 안에서 처리해 개인정보, 지연 시간, 비용 문제를 줄이는 방향을 보여줍니다.</p><div class="delta"><b>특히 달라진 부분</b>모든 AI 작업을 서버로 보내지 않고, 상황에 따라 기기 안에서 처리하는 선택지가 중요해집니다.</div><div class="example"><b>활용 예시</b>인터넷 연결이 불안정한 출장지에서 문서 요약하기, 민감한 메모를 기기 안에서만 분석하기, 현장 점검 기록을 빠르게 정리하기.</div></div></article>
+      <article class="update"><figure><img src="google-io-2026-assets/android-adaptive.png" alt="Android 적응형 앱 개념 이미지"></figure><div><span class="tag yellow">Android</span><h3>AI 에이전트가 Android 개발 환경 안으로 들어갑니다</h3><p>Android CLI 1.0, Android Studio Agent Mode, Agent Skills, Compose First 방향성, Google AI Studio의 네이티브 Android 앱 생성이 발표됐습니다.</p><div class="delta"><b>특히 달라진 부분</b>하나의 앱을 여러 화면과 상황에 맞게 설계하는 능력이 더 중요해집니다.</div><div class="example"><b>활용 예시</b>휴대폰에서 입력한 출장 보고서를 태블릿이나 차량 화면에서도 이어 확인할 수 있는 업무 앱 설계.</div></div></article>
+      <article class="update"><figure><img src="google-io-2026-assets/webmcp-browser.png" alt="Chrome WebMCP 개념 이미지"></figure><div><span class="tag red">Chrome / WebMCP</span><h3>AI가 웹사이트 기능을 더 직접적으로 다룹니다</h3><p>Chrome은 WebMCP, Modern Web Guidance, Chrome DevTools for agents 1.0, 내장 AI API 확장, Gemini in Chrome for Android 등을 발표했습니다.</p><div class="delta"><b>특히 달라진 부분</b>AI가 웹페이지를 설명받는 것이 아니라, 화면과 기능을 직접 확인하고 문제를 찾는 방향입니다.</div><div class="example"><b>활용 예시</b>사내 포털의 신청 버튼 오류, 입력 폼 문제, 모바일 화면 깨짐, 느린 페이지를 AI가 직접 확인하게 하기.</div></div></article>
+      <article class="update"><figure><img src="google-io-2026-assets/managed-agents-api.png" alt="Managed Agents API 개념 이미지"></figure><div><span class="tag green">Google Cloud</span><h3>AI 에이전트를 회사 시스템 안에서 운영하는 기반</h3><p>Google Cloud는 Gemini Enterprise Agent Platform, Managed Agents API, Antigravity의 Cloud 프로젝트 연동, Gemini Spark, AI Content Detection API를 발표했습니다.</p><div class="delta"><b>특히 달라진 부분</b>프롬프트 실험보다 평가, 배포, 관찰성, 보안이 AI 도입의 핵심 기준이 됩니다.</div><div class="example"><b>활용 예시</b>사내 AI 도우미를 실제 운영하기 전에 응답 품질, 보안, 권한, 비용, 장애 대응 기준을 점검하기.</div></div></article>
+      <article class="update"><figure><img src="google-io-2026-assets/codemender-security.png" alt="CodeMender 보안 에이전트 개념 이미지"></figure><div><span class="tag red">CodeMender</span><h3>보안 문제를 미리 찾고 고치는 AI 에이전트</h3><p>CodeMender는 소프트웨어 취약점을 찾아 수정하는 보안 에이전트로 소개됐습니다.</p><div class="delta"><b>특히 달라진 부분</b>AI 도입에서 만들기 속도뿐 아니라 보안 검토와 사전 수정이 더 중요한 단계로 올라옵니다.</div><div class="example"><b>활용 예시</b>사내 도구를 배포하기 전에 위험한 코드, 권한 설정, 보안 취약점을 자동 점검하고 수정 후보를 받기.</div></div></article>
+      <article class="update"><figure><img src="google-io-2026-assets/workspace-integration.png" alt="Workspace 업무 연결 개념 이미지"></figure><div><span class="tag blue">Workspace</span><h3>회사 문서와 일정이 AI 업무 맥락이 됩니다</h3><p>Google AI Studio와 Gemini Spark 흐름에서 Gmail, Docs, Sheets, Calendar 같은 업무 데이터 연결이 중요하게 다뤄졌습니다.</p><div class="delta"><b>특히 달라진 부분</b>AI가 별도 채팅창에 머무르지 않고 실제 업무 자료를 바탕으로 움직입니다.</div><div class="example"><b>활용 예시</b>메일, 회의록, 시트를 묶어 이번 주 해야 할 일과 누락된 확인 사항을 정리하기.</div></div></article>
+      <article class="update"><figure><img src="google-io-2026-assets/grounding-knowledge.png" alt="Grounding 출처 연결 개념 이미지"></figure><div><span class="tag blue">Grounding</span><h3>AI 답변을 실제 자료에 묶는 방식</h3><p>Grounding은 AI가 검색, 지도, 회사 문서, 데이터베이스 같은 근거를 참고해 답하도록 만드는 핵심 개념입니다.</p><div class="delta"><b>특히 달라진 부분</b>빠른 답보다 어디를 근거로 답했는지 확인하는 능력이 더 중요해집니다.</div><div class="example"><b>활용 예시</b>사내 규정과 최신 문서를 기준으로 휴가, 비용, 계약 관련 질문에 답하게 하기.</div></div></article>
+      <article class="update"><figure><img src="google-io-2026-assets/gemini-enterprise.png" alt="Gemini Enterprise 플랫폼 개념 이미지"></figure><div><span class="tag green">Gemini Enterprise</span><h3>회사 단위로 AI 에이전트를 관리하는 플랫폼</h3><p>Gemini Enterprise Agent Platform은 기업이 에이전트 개발과 운영을 한곳에서 관리하는 방향으로 소개됐습니다.</p><div class="delta"><b>특히 달라진 부분</b>개인 AI 사용을 넘어 권한, 로그, 보안, 도구 연결을 회사 기준으로 관리합니다.</div><div class="example"><b>활용 예시</b>부서별 AI 도우미가 문서 검색, 승인 요청, 고객 이슈 정리를 하되 접근 권한과 기록을 남기게 하기.</div></div></article>
+      <article class="update"><figure><img src="google-io-2026-assets/cloud-run-deploy.png" alt="Cloud Run 배포 개념 이미지"></figure><div><span class="tag green">Cloud Run</span><h3>시제품을 실행 가능한 서비스로 옮기는 배포 기반</h3><p>AI Studio에서 만든 앱을 Cloud Run으로 배포하는 흐름이 강조되며, 아이디어에서 운영까지의 연결이 짧아졌습니다.</p><div class="delta"><b>특히 달라진 부분</b>만들어보기에서 끝나지 않고 팀이 실제로 써볼 수 있는 서비스 단계로 넘어가기 쉬워집니다.</div><div class="example"><b>활용 예시</b>신청 접수 도구나 문서 검색 도우미 초안을 팀 내부 테스트용 웹앱으로 배포하기.</div></div></article>
+      <article class="update"><figure><img src="google-io-2026-assets/devtools-agents.png" alt="DevTools for agents 개념 이미지"></figure><div><span class="tag red">DevTools for agents</span><h3>AI가 웹페이지 문제를 직접 확인합니다</h3><p>Chrome DevTools for agents 1.0은 AI가 브라우저 상태, 오류, 성능, 접근성 문제를 점검하는 흐름을 보여줍니다.</p><div class="delta"><b>특히 달라진 부분</b>사람이 스크린샷과 설명을 넘기는 방식에서 AI가 직접 관찰하고 진단하는 방식으로 이동합니다.</div><div class="example"><b>활용 예시</b>사내 포털 신청 폼, 모바일 화면 깨짐, 느린 페이지, 버튼 오류를 AI가 직접 점검하게 하기.</div></div></article>
+      <article class="update"><figure><img src="google-io-2026-assets/gemini-omni.png" alt="Gemini Omni 멀티모달 개념 이미지"></figure><div><span class="tag blue">Gemini Omni</span><h3>텍스트·이미지·오디오·영상을 함께 다룹니다</h3><p>Gemini Omni는 여러 형식의 입력과 결과물을 함께 다루는 멀티모달 생성 흐름으로 소개됐습니다.</p><div class="delta"><b>특히 달라진 부분</b>업무 결과물이 문서만이 아니라 설명 영상, 음성 안내, 이미지 자료까지 확장됩니다.</div><div class="example"><b>활용 예시</b>신규 직원 안내 영상 초안, 내부 공지용 짧은 설명 영상, 제품 사용법 안내 자료 만들기.</div></div></article>
+    </div>
+  </section>
+
+  <section id="glossary" class="panel">
+    <div class="section-head"><div><div class="eyeline">Glossary</div><h2>어려운 용어를 쉽게 바꾸면</h2></div></div>
+    <div class="glossary">
+      <div class="term"><b>Agent</b>목표를 주면 스스로 절차를 나눠 실행하는 AI 일꾼.</div>
+      <div class="term"><b>Agent-first</b>AI가 작업 흐름의 중심이 되고 사람은 방향과 판단을 맡는 방식.</div>
+      <div class="term"><b>Grounding</b>AI가 실제 자료, 검색 결과, 지도 데이터 등을 참고해 답하게 하는 것.</div>
+      <div class="term"><b>On-device AI</b>서버가 아니라 내 스마트폰이나 컴퓨터 안에서 작동하는 AI.</div>
+      <div class="term"><b>WebMCP</b>웹사이트가 AI에게 가능한 작업을 구조화해서 알려주는 연결 방식.</div>
+      <div class="term"><b>Managed Agents API</b>회사 환경에서 AI 에이전트를 안전하게 실행하고 관리하는 API.</div>
+      <div class="term"><b>Evaluation</b>AI가 제대로 작동하는지 테스트하고 평가하는 과정.</div>
+      <div class="term"><b>Observability</b>서비스가 잘 작동하는지 계속 관찰하고 문제를 찾는 체계.</div>
+    </div>
+  </section>
+
+  <section id="sources" class="panel sources">
+    <div class="section-head"><div><div class="eyeline">Sources</div><h2>공식 출처</h2></div><p>공식 Google 출처에서 확인된 내용만 반영했습니다.</p></div>
+    <ul>
+      <li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/">Google Blog · Gemini 3.5</a></li>
+      <li><a href="https://developers.googleblog.com/all-the-news-from-the-google-io-2026-developer-keynote/">Google Developers Blog · All the news from the Google I/O 2026 Developer keynote</a></li>
+      <li><a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-studio-io-2026/">Google Blog · Google AI Studio at I/O 2026</a></li>
+      <li><a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-io-2026-developer-highlights/">Google Blog · Developer highlights from Google I/O 2026</a></li>
+      <li><a href="https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/">Google Developers Blog · Transitioning Gemini CLI to Antigravity CLI</a></li>
+      <li><a href="https://android-developers.googleblog.com/2026/05/17-things-android-developers-google-io.html">Android Developers Blog · 17 Things to know for Android developers at Google I/O</a></li>
+      <li><a href="https://android-developers.googleblog.com/2026/05/android-cli-stable-1-0-agent-development.html">Android Developers Blog · Android CLI stable 1.0</a></li>
+      <li><a href="https://android-developers.googleblog.com/2026/05/build-android-apps-google-ai-studio.html">Android Developers Blog · Build native Android apps in Google AI Studio</a></li>
+      <li><a href="https://firebase.blog/posts/2026/05/google-io-2026-announcements">Firebase Blog · What’s new from Firebase at Google I/O 2026</a></li>
+      <li><a href="https://developer.chrome.com/blog/chrome-at-io26?hl=en">Chrome for Developers · Chrome at I/O 2026</a>, <a href="https://developer.chrome.com/blog/devtools-for-agents-v1?hl=en">Chrome DevTools for agents 1.0</a></li>
+      <li><a href="https://cloud.google.com/blog/products/ai-machine-learning/innovations-from-google-io-26-on-google-cloud">Google Cloud Blog · Innovations from Google I/O 26 on Google Cloud</a></li>
+      <li><a href="https://cloud.google.com/blog/topics/developers-practitioners/io26-news-for-agent-developers-on-google-cloud">Google Cloud Blog · I/O 26 news for agent developers on Google Cloud</a></li>
+      <li><a href="https://cloud.google.com/blog/products/ai-machine-learning/the-new-gemini-enterprise-one-platform-for-agent-development">Google Cloud Blog · Gemini Enterprise Agent Platform</a></li>
+    </ul>
+  </section>
+  <p class="footer">생성 이미지는 개념 설명용이며 실제 제품 UI가 아닙니다.</p>
+</main>
+
+<script>
+  const industryData = {"마케팅": {"focus": "캠페인·고객 반응·소재 제작 흐름을 빠르게 연결", "meaning": "캠페인 기획서, 고객 반응, 성과 리포트를 한 화면에서 요약하고 다음 실행안을 뽑습니다.", "example": "반복 리포트 작성, 소재 검수, 랜딩페이지 오류 확인", "guard": "성과 데이터 접근 권한과 브랜드 톤 검수 기준을 먼저 정해야 합니다.", "tools": ["Gemini Spark", "AI Studio", "Chrome/WebMCP"]}, "재무": {"focus": "정산·예산·리스크 확인을 자동화", "meaning": "청구서, 지출 내역, 예산표를 비교해 이상 항목과 확인이 필요한 결제를 표시합니다.", "example": "월마감 체크, 비용 분류, 예산 초과 알림", "guard": "금액 데이터는 승인권자와 감사 로그가 남는 환경에서만 다뤄야 합니다.", "tools": ["Gemini Enterprise", "Managed Agents API", "Cloud"]}, "HR": {"focus": "지원자·직원 문의·온보딩 문서를 정리", "meaning": "입사 서류, 사내 규정, 교육 자료를 연결해 직원 문의에 답하고 필요한 절차를 안내합니다.", "example": "온보딩 체크리스트, 휴가·복지 문의, 교육 이수 확인", "guard": "개인정보와 평가 데이터는 접근 범위를 엄격히 나눠야 합니다.", "tools": ["Gemini Spark", "Workspace", "Firebase"]}, "영업": {"focus": "고객 정보와 제안 흐름을 정리", "meaning": "미팅 메모와 CRM 기록을 바탕으로 다음 연락, 제안서 초안, 리스크 포인트를 정리합니다.", "example": "고객별 후속 액션, 제안서 초안, 계약 단계 체크", "guard": "고객 데이터 반출과 자동 발송은 별도 승인 기준이 필요합니다.", "tools": ["Gemini 3.5", "Workspace", "Cloud"]}, "고객지원": {"focus": "문의 분류와 답변 초안을 빠르게 처리", "meaning": "반복 문의를 유형별로 묶고 관련 매뉴얼을 찾아 담당자에게 전달할 답변 초안을 만듭니다.", "example": "티켓 분류, FAQ 업데이트, 긴급 이슈 알림", "guard": "AI 답변은 최종 발송 전 사람 검토 단계를 유지해야 합니다.", "tools": ["Gemini 3.5", "Firebase", "Gemini Enterprise"]}, "운영": {"focus": "반복 신청·승인 흐름을 도구화", "meaning": "휴가, 구매, 출장, 장비 신청처럼 반복되는 입력과 승인 흐름을 간단한 내부 도구로 만듭니다.", "example": "신청서 접수, 승인 상태 추적, 알림 자동화", "guard": "권한과 변경 이력 저장 방식이 먼저 설계되어야 합니다.", "tools": ["AI Studio", "Firebase", "Cloud Run"]}, "물류": {"focus": "재고·배송·현장 이슈를 연결", "meaning": "재고표, 배송 상태, 현장 보고를 모아 지연 위험과 우선 처리 대상을 보여줍니다.", "example": "재고 부족 알림, 배송 지연 요약, 현장 점검 기록", "guard": "외부 파트너 데이터와 내부 시스템 연동 범위를 확인해야 합니다.", "tools": ["Gemini Spark", "Cloud", "Firebase"]}, "제조": {"focus": "현장 점검과 품질 기록을 정리", "meaning": "점검표, 설비 로그, 품질 이슈를 모아 반복 고장과 조치 내역을 요약합니다.", "example": "설비 점검 앱, 품질 이슈 분류, 작업 지시 요약", "guard": "현장 기기 데이터는 오프라인·온디바이스 처리 가능성을 함께 봐야 합니다.", "tools": ["Gemma 4", "Android", "Firebase"]}, "리테일": {"focus": "매장 운영과 고객 반응을 한눈에 보기", "meaning": "매장별 판매표, 고객 피드백, 재고 데이터를 연결해 조정이 필요한 지점을 보여줍니다.", "example": "매장 체크리스트, 재고 확인, 고객 피드백 요약", "guard": "매장별 권한과 개인정보 처리 기준이 필요합니다.", "tools": ["AI Studio", "Firebase", "Gemini 3.5"]}, "이커머스": {"focus": "상품·주문·문의 흐름을 자동화", "meaning": "상품 정보, 주문 이슈, 리뷰를 묶어 업데이트가 필요한 상품과 고객 문의를 정리합니다.", "example": "상품 설명 점검, 주문 이슈 분류, 리뷰 요약", "guard": "가격·재고·프로모션 변경은 자동 실행보다 승인형으로 설계해야 합니다.", "tools": ["Gemini 3.5", "Chrome/WebMCP", "Cloud"]}, "교육": {"focus": "학습 자료와 행정 업무를 분리해 처리", "meaning": "강의계획, 과제, 공지, 문의를 정리해 학습자별 필요한 안내를 만듭니다.", "example": "과제 안내, 공지 요약, 학습 문의 분류", "guard": "학생 개인정보와 평가 결과는 별도 보호 기준이 필요합니다.", "tools": ["Gemini Spark", "Workspace", "Firebase"]}, "의료": {"focus": "예약·문서·내부 안내를 보조", "meaning": "예약 문의, 안내문, 내부 절차 문서를 정리해 직원이 확인할 초안을 만듭니다.", "example": "예약 안내, 서류 체크, 내부 지침 검색", "guard": "의료 판단은 AI가 대체하지 않고 행정 보조 범위로 제한해야 합니다.", "tools": ["Gemini Enterprise", "Grounding", "Managed Agents API"]}, "금융": {"focus": "문서 검토와 고객 요청 분류를 보조", "meaning": "약관, 신청서, 고객 요청을 분류해 확인이 필요한 항목과 누락 서류를 표시합니다.", "example": "신청서 검토, 이상 요청 탐지, 내부 규정 검색", "guard": "규제·감사·권한 로그가 남는 환경에서만 운영해야 합니다.", "tools": ["Gemini Enterprise", "Cloud", "CodeMender"]}, "보험": {"focus": "청구 자료와 상담 이력을 구조화", "meaning": "청구 서류와 상담 기록을 비교해 누락 자료와 다음 안내를 정리합니다.", "example": "청구 접수 체크, 보완 서류 안내, 상담 요약", "guard": "자동 판단이 아니라 담당자 검토를 돕는 형태로 제한해야 합니다.", "tools": ["Gemini 3.5", "Firebase", "Managed Agents API"]}, "부동산": {"focus": "매물·계약·고객 요청을 정리", "meaning": "매물 정보, 계약 일정, 고객 조건을 연결해 확인할 리스트를 만듭니다.", "example": "매물 비교, 방문 일정 정리, 계약 서류 체크", "guard": "개인정보와 계약 정보 접근 권한을 분리해야 합니다.", "tools": ["Gemini Spark", "Workspace", "AI Studio"]}, "법무": {"focus": "계약서와 내부 규정 검색을 보조", "meaning": "계약서, 규정, 과거 검토 메모를 연결해 쟁점 후보와 확인 질문을 뽑습니다.", "example": "계약 검토 체크리스트, 조항 비교, 리스크 요약", "guard": "법률 판단은 전문가 검토 전 단계의 보조로만 써야 합니다.", "tools": ["Gemini Enterprise", "Grounding", "Cloud"]}, "공공": {"focus": "민원·서식·내부 절차를 정리", "meaning": "민원 유형, 제출 서류, 처리 절차를 묶어 담당자와 시민 안내 초안을 만듭니다.", "example": "민원 분류, 서식 안내, 처리 단계 확인", "guard": "공공 데이터 보안과 접근성 기준을 우선해야 합니다.", "tools": ["Gemini Enterprise", "Firebase", "Chrome/WebMCP"]}, "미디어": {"focus": "자료 조사와 편집 흐름을 단축", "meaning": "기사 자료, 인터뷰 기록, 영상 메모를 정리해 초안과 확인 포인트를 만듭니다.", "example": "취재 메모 요약, 팩트 체크 목록, 편집 일정 관리", "guard": "출처 확인과 저작권 검토 단계를 자동화와 분리해야 합니다.", "tools": ["Gemini 3.5", "Gemini Omni", "Workspace"]}, "게임": {"focus": "운영 이슈와 커뮤니티 반응을 정리", "meaning": "버그 리포트, 유저 문의, 업데이트 노트를 연결해 우선순위를 정리합니다.", "example": "패치노트 초안, 버그 분류, 고객 반응 요약", "guard": "유저 데이터와 결제 정보는 별도 보호가 필요합니다.", "tools": ["Gemini 3.5", "Firebase", "CodeMender"]}, "여행·호텔": {"focus": "예약·문의·현장 운영을 연결", "meaning": "예약 정보, 고객 요청, 현장 체크리스트를 모아 직원별 할 일을 정리합니다.", "example": "예약 변경, 객실 요청 분류, 현장 점검표", "guard": "고객 개인정보와 위치 정보 처리를 명확히 해야 합니다.", "tools": ["Gemini Spark", "Firebase", "Android"]}};
+  const industryCard = document.getElementById('industry-card');
+  const industryButtons = Array.from(document.querySelectorAll('.industry-btn'));
+  function renderIndustry(name) {
+    const item = industryData[name];
+    if (!item || !industryCard) return;
+    industryButtons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.industry === name)));
+    industryCard.innerHTML = `
+      <span class="tag blue">${name}</span>
+      <h3>${item.focus}</h3>
+      <div class="industry-meta">${item.tools.map(tool => `<span class="pill">${tool}</span>`).join('')}</div>
+      <div class="industry-grid">
+        <div class="industry-box"><b>업무에서 달라지는 점</b><p>${item.meaning}</p></div>
+        <div class="industry-box"><b>바로 쓸 장면</b><p>${item.example}</p></div>
+        <div class="industry-box"><b>먼저 확인할 것</b><p>${item.guard}</p></div>
+      </div>
+    `;
+  }
+  industryButtons.forEach(btn => btn.addEventListener('click', () => renderIndustry(btn.dataset.industry)));
+  renderIndustry('마케팅');
+</script>
+
+</body>
+</html>
